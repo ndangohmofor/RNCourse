@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, TextInput, Button, StyleSheet, Modal } from "react-native";
 
-function GoalInput({ onAddGoal, visible }) {
+function GoalInput({ onAddGoal, visible, onCancel }) {
   const [enteredGoalText, setEnteredGoalText] = useState("");
 
   function goalInputHandler(enteredText) {
@@ -27,7 +27,7 @@ function GoalInput({ onAddGoal, visible }) {
             <Button title="Add Goal" onPress={addGoalHandler} />
           </View>
           <View style={styles.button}>
-            <Button title="Cancel" />
+            <Button title="Cancel" onPress={onCancel} />
           </View>
         </View>
       </View>
