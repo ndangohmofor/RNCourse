@@ -1,18 +1,16 @@
-import { View, StyleSheet, Text, Pressable, Modal } from "react-native";
+import { View, StyleSheet, Text, Pressable } from "react-native";
 
-function GoalItem({ text, onDeleteItem, id, visible }) {
+function GoalItem({ text, onDeleteItem, id }) {
   return (
-    <Modal visible={visible} animationType="slide">
-      <View style={styles.goalItem}>
-        <Pressable
-          android_ripple={{ color: "#dddddd" }}
-          onPress={onDeleteItem.bind(this, id)}
-          style={({ pressed }) => pressed && styles.pressedItem}
-        >
-          <Text style={styles.goalText}>{text}</Text>
-        </Pressable>
-      </View>
-    </Modal>
+    <View style={styles.goalItem}>
+      <Pressable
+        android_ripple={{ color: "#dddddd" }}
+        onPress={onDeleteItem.bind(this, id)}
+        style={({ pressed }) => pressed && styles.pressedItem}
+      >
+        <Text style={styles.goalText}>{text}</Text>
+      </Pressable>
+    </View>
   );
 }
 export default GoalItem;
